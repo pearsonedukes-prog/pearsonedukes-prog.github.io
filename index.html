@@ -1,0 +1,701 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pearson Dukes</title>
+<meta name="description" content="Pearson Dukes — Mechanical Engineering student at Cal Poly SLO. Independent robotics builds, CAD, and controls projects.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A6%BE%3C/text%3E%3C/svg%3E">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
+
+  :root {
+    --bg: #efeee7;
+    --surface: #ffffff;
+    --surface-2: #e6e4da;
+    --ink: #1c1f22;
+    --ink-soft: #5b6167;
+    --ink-faint: #8a8f8f;
+    --line: #cfccc0;
+    --accent: #a85a1c;
+    --accent-strong: #8a4715;
+    --accent-soft: #ecd3b3;
+    --accent-ink: #fbf6ee;
+    --shadow: rgba(28, 31, 34, 0.08);
+
+    --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
+    --font-body: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #14171a;
+      --surface: #1c2023;
+      --surface-2: #22262a;
+      --ink: #e9e6de;
+      --ink-soft: #a2a7ab;
+      --ink-faint: #6c7275;
+      --line: #33383c;
+      --accent: #e2924c;
+      --accent-strong: #f0ac6e;
+      --accent-soft: #3d2c1c;
+      --accent-ink: #14171a;
+      --shadow: rgba(0, 0, 0, 0.35);
+    }
+  }
+
+  :root[data-theme="dark"] {
+    --bg: #14171a;
+    --surface: #1c2023;
+    --surface-2: #22262a;
+    --ink: #e9e6de;
+    --ink-soft: #a2a7ab;
+    --ink-faint: #6c7275;
+    --line: #33383c;
+    --accent: #e2924c;
+    --accent-strong: #f0ac6e;
+    --accent-soft: #3d2c1c;
+    --accent-ink: #14171a;
+    --shadow: rgba(0, 0, 0, 0.35);
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-body);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: inherit; }
+
+  h1, h2, h3 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    text-wrap: balance;
+    margin: 0;
+    letter-spacing: 0.01em;
+  }
+
+  .wrap {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 0 28px;
+  }
+
+  @media (max-width: 640px) {
+    .wrap { padding: 0 18px; }
+  }
+
+  /* ---------- nav ---------- */
+  .nav {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: var(--bg);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 56px;
+  }
+  .nav-mark {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .nav-links {
+    display: flex;
+    gap: 22px;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+  .nav-links a { text-decoration: none; color: var(--ink-soft); border-bottom: 1px solid transparent; padding-bottom: 3px; transition: color .15s, border-color .15s; }
+  .nav-links a:hover { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 620px) {
+    .nav-links { gap: 14px; }
+    .nav-links li:nth-child(2), .nav-links li:nth-child(4) { display: none; }
+  }
+
+  /* ---------- eyebrow / sheet labels ---------- */
+  .sheet {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 10px;
+    margin-bottom: 34px;
+  }
+  .sheet h2 { font-size: clamp(28px, 4vw, 40px); }
+  .sheet .tag {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    color: var(--ink-faint);
+    letter-spacing: 0.04em;
+    white-space: nowrap;
+    padding-left: 16px;
+  }
+
+  section { padding: 64px 0; }
+  section + section { border-top: 1px solid var(--line); }
+
+  /* ---------- hero ---------- */
+  .hero { padding-top: 56px; }
+  .hero-eyebrow {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 18px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    width: 26px;
+    height: 1px;
+    background: var(--accent);
+  }
+  .hero h1 {
+    font-size: clamp(48px, 9vw, 92px);
+    line-height: 0.95;
+    letter-spacing: 0;
+  }
+  .hero-role {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--ink-soft);
+    margin-top: 14px;
+  }
+  .hero p.lede {
+    max-width: 60ch;
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-top: 22px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+  .chip {
+    font-family: var(--font-mono);
+    font-size: 12.5px;
+    text-decoration: none;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 9px 14px;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: border-color .15s, color .15s, background .15s;
+  }
+  .chip:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
+
+  /* title block */
+  .titleblock {
+    margin-top: 48px;
+    border: 1px solid var(--line);
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+  }
+  .titleblock div {
+    padding: 14px 18px;
+    border-left: 1px solid var(--line);
+  }
+  .titleblock div:first-child { border-left: none; }
+  .titleblock .k {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 5px;
+  }
+  .titleblock .v { font-size: 14.5px; font-weight: 500; }
+  @media (max-width: 700px) {
+    .titleblock { grid-template-columns: repeat(2, 1fr); }
+    .titleblock div:nth-child(3) { border-left: none; }
+    .titleblock div:nth-child(3), .titleblock div:nth-child(4) { border-top: 1px solid var(--line); }
+  }
+
+  /* ---------- about / education ---------- */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 56px;
+    align-items: start;
+  }
+  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
+  .about-grid p { color: var(--ink-soft); font-size: 16px; max-width: 56ch; }
+  .about-grid p + p { margin-top: 14px; }
+
+  .edu-item { padding: 16px 0; border-top: 1px solid var(--line); }
+  .edu-item:first-child { border-top: none; padding-top: 0; }
+  .edu-item .school { font-weight: 600; font-size: 15.5px; }
+  .edu-item .deg { color: var(--ink-soft); font-size: 14px; margin-top: 3px; }
+  .edu-item .meta {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-faint);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-top: 8px;
+  }
+  .edu-item .course {
+    font-size: 13px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    line-height: 1.5;
+  }
+
+  /* ---------- skills ---------- */
+  .skill-groups {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 30px 40px;
+  }
+  @media (max-width: 700px) { .skill-groups { grid-template-columns: 1fr; } }
+  .skill-group .g-title {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: 12px;
+  }
+  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tag {
+    font-size: 13.5px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    padding: 7px 12px;
+  }
+
+  /* ---------- projects ---------- */
+  .project {
+    padding: 46px 0;
+  }
+  .project + .project { border-top: 1px solid var(--line); }
+  .project-head {
+    display: flex;
+    align-items: baseline;
+    gap: 16px;
+    margin-bottom: 18px;
+  }
+  .project-num {
+    font-family: var(--font-mono);
+    font-size: 15px;
+    color: var(--accent);
+  }
+  .project-head h3 { font-size: clamp(24px, 3.4vw, 32px); }
+
+  .specs {
+    display: grid;
+    grid-template-columns: repeat(4, auto);
+    gap: 22px;
+    margin-bottom: 20px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  @media (max-width: 700px) { .specs { grid-template-columns: repeat(2, 1fr); } }
+  .specs .k {
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+    display: block;
+    margin-bottom: 4px;
+  }
+  .specs .v { font-size: 14px; font-weight: 500; }
+
+  .project-body {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 36px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .project-body { grid-template-columns: 1fr; } }
+  .project-body p { color: var(--ink-soft); font-size: 15.5px; max-width: 62ch; }
+  .project-skills { margin-top: 16px; }
+
+  .photo-slots {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  @media (max-width: 480px) { .photo-slots { grid-template-columns: 1fr; } }
+  .photo-slot {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border: 1px dashed var(--line);
+    background: var(--surface);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    color: var(--ink-faint);
+    padding: 10px;
+    text-align: center;
+  }
+  .photo-slot svg { width: 22px; height: 22px; opacity: 0.7; }
+  .photo-slot span {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.03em;
+    line-height: 1.4;
+  }
+  .photo-slot::before, .photo-slot::after,
+  .photo-slot .c2::before, .photo-slot .c2::after { content: ''; position: absolute; width: 9px; height: 9px; }
+  .photo-slot::before { top: 6px; left: 6px; border-top: 1px solid var(--ink-faint); border-left: 1px solid var(--ink-faint); }
+  .photo-slot::after { bottom: 6px; right: 6px; border-bottom: 1px solid var(--ink-faint); border-right: 1px solid var(--ink-faint); }
+
+  /* ---------- additional experience ---------- */
+  .exp-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+  }
+  @media (max-width: 780px) { .exp-grid { grid-template-columns: 1fr; } }
+  .exp-card {
+    background: var(--surface);
+    padding: 26px 24px;
+  }
+  .exp-card .org {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    margin-bottom: 10px;
+  }
+  .exp-card h4 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; margin: 0 0 10px; }
+  .exp-card p { font-size: 14px; color: var(--ink-soft); margin: 0; }
+
+  /* ---------- leadership ---------- */
+  .leader-card {
+    border: 1px solid var(--line);
+    padding: 30px 32px;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 26px;
+    align-items: start;
+  }
+  @media (max-width: 600px) { .leader-card { grid-template-columns: 1fr; } }
+  .leader-card .badge {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 6px 10px;
+    white-space: nowrap;
+    height: fit-content;
+  }
+  .leader-card h4 { font-family: var(--font-body); font-weight: 600; font-size: 17px; margin: 0 0 8px; }
+  .leader-card p { color: var(--ink-soft); font-size: 14.5px; margin: 0; max-width: 58ch; }
+
+  /* ---------- contact / footer ---------- */
+  .contact-cta h2 { font-size: clamp(32px, 5.5vw, 52px); max-width: 16ch; }
+  .contact-cta p { color: var(--ink-soft); font-size: 16px; margin-top: 16px; max-width: 50ch; }
+  footer {
+    border-top: 1px solid var(--line);
+    padding: 22px 0 36px;
+  }
+  .footer-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    color: var(--ink-faint);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+  }
+
+</style>
+</head>
+<body>
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <span class="nav-mark">[ PEARSON DUKES ]</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-eyebrow">Sheet 01 / 07 — Mechanical &amp; Robotics Portfolio</div>
+    <h1>PEARSON<br>DUKES</h1>
+    <div class="hero-role">Mechanical Engineering Student — Cal Poly, San Luis Obispo</div>
+    <p class="lede">I like machines that do something. Between class I design, wire, and code independent robotics builds from scratch — CAD to Arduino to finished mechanism — and spent two years captaining a varsity basketball team before that. Looking for an internship where I can put both to work.</p>
+    <div class="chips">
+      <a class="chip" href="mailto:pearsonedukes@gmail.com">✉ pearsonedukes@gmail.com</a>
+      <a class="chip" href="tel:12069633117">☎ 206-963-3117</a>
+      <a class="chip" href="https://www.linkedin.com/in/pearsondukes" target="_blank" rel="noopener">in/pearsondukes</a>
+      <span class="chip">Seattle, WA</span>
+    </div>
+    <div class="titleblock">
+      <div><span class="k">Name</span><span class="v">Pearson Dukes</span></div>
+      <div><span class="k">Program</span><span class="v">B.S. Mechanical Engineering</span></div>
+      <div><span class="k">Location</span><span class="v">Seattle, WA</span></div>
+      <div><span class="k">Status</span><span class="v">Seeking Internship, Class of 2030</span></div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sheet"><h2>About</h2><span class="tag">Sheet 02 / 07</span></div>
+    <div class="about-grid">
+      <div>
+        <p>I'm a Cal Poly SLO student studying Mechanical Engineering, with a hands-on habit that started long before college: if it has motors, gears, or a microcontroller, I've probably taken it apart and rebuilt it better. Most of what I know about wiring, CAD, and control software I picked up building my own robotics projects at home — then brought that experience into Cal Poly's Robotics Club.</p>
+        <p>Before any of that, I spent two years as team captain of my varsity basketball team, which is where I actually learned to lead — keeping a group focused and accountable under pressure, on a much shorter deadline than any engineering project gives you.</p>
+      </div>
+      <div>
+        <div class="edu-item">
+          <div class="school">California Polytechnic State University, San Luis Obispo</div>
+          <div class="deg">B.S. Mechanical Engineering</div>
+          <div class="meta">Expected Graduation — June 2030</div>
+          <div class="course">Relevant coursework: Intro to Mechanical Engineering, Calculus II Honors, General Physics I, Intro to Metal Casting &amp; Prototyping</div>
+        </div>
+        <div class="edu-item">
+          <div class="school">Roosevelt High School</div>
+          <div class="deg">Seattle, WA</div>
+          <div class="meta">Nov 2023 – Jun 2026 · GPA 3.8 · High Honor Roll (9th–12th)</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <div class="sheet"><h2>Skills</h2><span class="tag">Sheet 03 / 07</span></div>
+    <div class="skill-groups">
+      <div class="skill-group">
+        <div class="g-title">Design &amp; Fabrication</div>
+        <div class="tag-row">
+          <span class="tag">FreeCAD / CAD Modeling</span>
+          <span class="tag">3D Printing &amp; Prototyping</span>
+          <span class="tag">Metal Casting</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="g-title">Electrical &amp; Controls</div>
+        <div class="tag-row">
+          <span class="tag">Arduino Programming</span>
+          <span class="tag">Stepper &amp; Servo Motor Control</span>
+          <span class="tag">Custom Wiring &amp; Circuits</span>
+          <span class="tag">LIDAR / Sensor Integration</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="g-title">Software</div>
+        <div class="tag-row">
+          <span class="tag">Java (OOP)</span>
+          <span class="tag">AI-Assisted Development</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="g-title">Leadership</div>
+        <div class="tag-row">
+          <span class="tag">Team Leadership &amp; Mentoring</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sheet"><h2>Independent Projects</h2><span class="tag">Sheet 04 / 07</span></div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">01</span><h3>Robotic Arm — Mk. I</h3></div>
+      <div class="specs">
+        <div><span class="k">Reach</span><span class="v">1.5–2 ft</span></div>
+        <div><span class="k">Control</span><span class="v">Arduino</span></div>
+        <div><span class="k">Actuation</span><span class="v">Stepper + servo motors</span></div>
+        <div><span class="k">Role</span><span class="v">Solo build</span></div>
+      </div>
+      <div class="project-body">
+        <div>
+          <p>My first end-to-end robotics build. I 3D modeled every joint and link, then learned — for the first time — how to mate CAD geometry to real hardware: motors, bearings, and an Arduino controller that actually had to move the thing. I wired and programmed it myself, applying electrical engineering fundamentals to get the motors and sensors talking to the board correctly, and used Claude as a coding assistant to speed up parts of the firmware.</p>
+          <div class="tag-row project-skills">
+            <span class="tag">CAD Modeling</span>
+            <span class="tag">Arduino</span>
+            <span class="tag">Motor Wiring</span>
+            <span class="tag">EE Fundamentals</span>
+          </div>
+        </div>
+        <div class="photo-slots">
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — Mk. I arm</span></div>
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — detail shot</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">02</span><h3>Custom Arm-Mounted Light</h3></div>
+      <div class="specs">
+        <div><span class="k">Host</span><span class="v">Mk. I arm</span></div>
+        <div><span class="k">Custom parts</span><span class="v">All except battery</span></div>
+        <div><span class="k">Type</span><span class="v">Add-on attachment</span></div>
+        <div><span class="k">Role</span><span class="v">Solo build</span></div>
+      </div>
+      <div class="project-body">
+        <div>
+          <p>A lighting attachment I designed from scratch for the Mk. I arm — every part custom-built except the battery cell itself. A short side-project, but a useful one: it forced me to design an enclosure and integrate new hardware onto a system I hadn't built with add-ons in mind.</p>
+          <div class="tag-row project-skills">
+            <span class="tag">Enclosure Design</span>
+            <span class="tag">Hardware Integration</span>
+            <span class="tag">Electrical Wiring</span>
+          </div>
+        </div>
+        <div class="photo-slots">
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — light attachment</span></div>
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — mounted on arm</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">03</span><h3>LIDAR Bird Deterrent</h3></div>
+      <div class="specs">
+        <div><span class="k">Sensor</span><span class="v">LIDAR</span></div>
+        <div><span class="k">Trigger</span><span class="v">Bird detected on railing</span></div>
+        <div><span class="k">Actuation</span><span class="v">Motorized sweeper</span></div>
+        <div><span class="k">Role</span><span class="v">Solo build</span></div>
+      </div>
+      <div class="project-body">
+        <div>
+          <p>A practical fix for a real problem: birds kept landing — and leaving a mess — on the railing outside my house. I mounted a LIDAR sensor at the end of the railing to detect them; on detection, it triggers a motorized sweeper that runs the length of the railing and resets automatically. My first project combining sensing with automated, event-triggered mechanical action instead of manual control.</p>
+          <div class="tag-row project-skills">
+            <span class="tag">LIDAR / Sensor Integration</span>
+            <span class="tag">Automation Logic</span>
+            <span class="tag">Mechanism Design</span>
+          </div>
+        </div>
+        <div class="photo-slots">
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — sweeper mechanism</span></div>
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — installed on railing</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">04</span><h3>Robotic Arm — Mk. II</h3></div>
+      <div class="specs">
+        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
+        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
+        <div><span class="k">Actuation</span><span class="v">High-torque steppers, gear reduction</span></div>
+        <div><span class="k">Role</span><span class="v">Solo build</span></div>
+      </div>
+      <div class="project-body">
+        <div>
+          <p>A full scale-up of the Mk. I concept — 3D printed from scratch, down to a custom-built base to support the added size. Going bigger meant relearning the electrical side at a bigger scale: larger stepper motors, and getting genuinely comfortable with voltage and wattage tradeoffs while running custom wiring by hand, using speaker wire for the runs. To lift the extra weight, I used gear reduction and a rope-and-pulley tensioning system to trade speed for torque. I also built a companion computer application, with help from Claude, so I could drive the arm remotely from my PC instead of relying on onboard controls alone.</p>
+          <div class="tag-row project-skills">
+            <span class="tag">Gear Reduction</span>
+            <span class="tag">High-Torque Motor Control</span>
+            <span class="tag">Custom Wiring</span>
+            <span class="tag">Software Control App</span>
+          </div>
+        </div>
+        <div class="photo-slots">
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — Mk. II full arm</span></div>
+          <div class="photo-slot"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="6" width="18" height="14" rx="1"/><circle cx="12" cy="13" r="3.5"/><path d="M8 6l1.5-2h5L16 6"/></svg><span>PHOTO — base &amp; gearing</span></div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section id="experience">
+  <div class="wrap">
+    <div class="sheet"><h2>Additional Experience</h2><span class="tag">Sheet 05 / 07</span></div>
+    <div class="exp-grid">
+      <div class="exp-card">
+        <div class="org">Cal Poly Robotics Club — Astromech Team · Member</div>
+        <h4>Mechanical Design &amp; Controls</h4>
+        <p>Collaborating on CAD design, component integration, and mechanical assembly for custom astromech attachments, plus microcontroller programming and sensor integration for autonomous and remote-control operation.</p>
+      </div>
+      <div class="exp-card">
+        <div class="org">Independent</div>
+        <h4>Dirt Bike Restoration</h4>
+        <p>Diagnosing and repairing engine components and tuning performance to improve overall machine durability — a hands-on introduction to internal combustion systems.</p>
+      </div>
+      <div class="exp-card">
+        <div class="org">Independent</div>
+        <h4>Java Game Development</h4>
+        <p>Designed, coded, and debugged a functional game from scratch, building core game logic around object-oriented programming principles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="wrap">
+    <div class="sheet"><h2>Leadership</h2><span class="tag">Sheet 06 / 07</span></div>
+    <div class="leader-card">
+      <span class="badge">2 YEARS</span>
+      <div>
+        <h4>Team Captain — Varsity Boys Basketball</h4>
+        <p>Led team activities and mentored underclassmen in a high-stakes, competitive environment for two years — the same composure and accountability I now bring into the shop and lab.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sheet"><h2 style="border:none;padding:0;margin:0;">Contact</h2><span class="tag">Sheet 07 / 07</span></div>
+    <div class="contact-cta">
+      <h2>Let's build something.</h2>
+      <p>I'm looking for a mechanical or robotics-adjacent internship where I can keep learning by doing. Reach out any time — I usually reply fast.</p>
+      <div class="chips" style="margin-top:26px;">
+        <a class="chip" href="mailto:pearsonedukes@gmail.com">✉ pearsonedukes@gmail.com</a>
+        <a class="chip" href="tel:12069633117">☎ 206-963-3117</a>
+        <a class="chip" href="https://www.linkedin.com/in/pearsondukes" target="_blank" rel="noopener">in/pearsondukes</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap footer-row">
+    <span>Pearson Dukes · Mechanical Engineering</span>
+    <span>Rev. 2026.08 — Seattle, WA / San Luis Obispo, CA</span>
+  </div>
+</footer>
+</body>
+</html>
