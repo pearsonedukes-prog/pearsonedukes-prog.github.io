@@ -372,6 +372,56 @@
   }
   .photo-slot:hover img { transform: scale(1.045); }
 
+  /* ---------- project galleries ---------- */
+  .project-text p { color: var(--ink-soft); font-size: 15.5px; max-width: 72ch; }
+  .project-text p + p { margin-top: 12px; }
+  .gallery-label {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin: 38px 0 14px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--line);
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+  }
+  .gallery-label .gl-note { color: var(--ink-faint); }
+  .gallery { display: grid; gap: 14px; }
+  .gallery.g-2 { grid-template-columns: repeat(2, 1fr); }
+  .gallery.g-4 { grid-template-columns: repeat(4, 1fr); }
+  @media (max-width: 820px) { .gallery.g-4 { grid-template-columns: repeat(2, 1fr); } }
+  @media (max-width: 560px) { .gallery.g-2 { grid-template-columns: 1fr; } }
+  .gallery figure { margin: 0; }
+  .gallery .frame {
+    aspect-ratio: 4 / 3;
+    overflow: hidden;
+    border: 1px solid var(--line);
+    background: var(--surface-2);
+  }
+  .gallery .frame.tall { aspect-ratio: 3 / 4; }
+  .gallery .frame.cad { background: #fff; }
+  .gallery .frame.wide { aspect-ratio: 2 / 1; }
+  .gallery .frame.wide img { object-position: 50% 63%; }
+  .gallery .frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform .4s ease;
+  }
+  .gallery .frame:hover img { transform: scale(1.04); }
+  .gallery figcaption {
+    font-family: var(--font-mono);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    margin-top: 8px;
+    line-height: 1.45;
+  }
+  .gallery figcaption b { color: var(--accent); font-weight: 500; margin-right: 6px; }
+
   /* ---------- additional experience ---------- */
   .exp-grid {
     display: grid;
@@ -508,7 +558,7 @@
       <div class="skill-group">
         <div class="g-title">Design &amp; Fabrication</div>
         <div class="tag-row">
-          <span class="tag">FreeCAD / CAD Modeling</span>
+          <span class="tag">Onshape &amp; FreeCAD Modeling</span>
           <span class="tag">3D Printing &amp; Prototyping</span>
           <span class="tag">Metal Casting</span>
         </div>
@@ -569,7 +619,44 @@
     </div>
 
     <div class="project">
-      <div class="project-head"><span class="project-num">02</span><h3>Custom Arm-Mounted Light</h3></div>
+      <div class="project-head"><span class="project-num">02</span><h3>Robotic Arm — Mk. II</h3></div>
+      <div class="specs">
+        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
+        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
+        <div><span class="k">Actuation</span><span class="v">High-torque steppers, belt reduction</span></div>
+        <div><span class="k">CAD</span><span class="v">Onshape</span></div>
+      </div>
+      <div class="project-text">
+        <p>A full scale-up of the Mk. I concept — 3D printed from scratch, down to a custom-built base to support the added size. Going bigger meant relearning the electrical side at a bigger scale: larger stepper motors, and getting genuinely comfortable with voltage and wattage tradeoffs while running custom wiring by hand. To lift the extra weight I traded speed for torque with reductions at the big joints, and I built a companion computer application, with help from Claude, so I could drive the arm remotely from my PC instead of relying on onboard controls alone.</p>
+        <p>The current revision was redesigned in Onshape. The shoulder and elbow are each driven by a stepper motor through a timing-belt reduction, with an idler pulley keeping the elbow belt tight, and the forearm mounts beside the upper arm instead of inside a fork so the elbow can swing further. Next up: a three-axis wrist, a 3D-printed two-servo gripper, magnetic encoders on the joints, and an ESP32 controller.</p>
+        <div class="tag-row project-skills">
+          <span class="tag">Onshape Assembly Design</span>
+          <span class="tag">Belt Reduction</span>
+          <span class="tag">High-Torque Motor Control</span>
+          <span class="tag">Custom Wiring</span>
+          <span class="tag">Software Control App</span>
+        </div>
+      </div>
+
+      <div class="gallery-label"><span>Design</span><span class="gl-note">Onshape assembly</span></div>
+      <div class="gallery g-2">
+        <figure><div class="frame cad"><img src="images/mk2-cad-hero.jpg" alt="Onshape CAD assembly of the Mk. II arm, three-quarter view" loading="lazy"></div><figcaption><b>Fig. 2.1</b> Full assembly, three-quarter view</figcaption></figure>
+        <figure><div class="frame cad"><img src="images/mk2-cad-side-full.jpg" alt="Onshape CAD side view of the Mk. II arm" loading="lazy"></div><figcaption><b>Fig. 2.2</b> Side view</figcaption></figure>
+        <figure><div class="frame cad wide"><img src="images/mk2-cad-shoulder.jpg" alt="Close-up of the shoulder stepper motor and belt reduction in CAD" loading="lazy"></div><figcaption><b>Fig. 2.3</b> Shoulder — stepper motor and belt reduction</figcaption></figure>
+        <figure><div class="frame cad wide"><img src="images/mk2-cad-elbow.jpg" alt="Close-up of the elbow belt drive and idler pulley in CAD" loading="lazy"></div><figcaption><b>Fig. 2.4</b> Elbow — belt drive and idler pulley</figcaption></figure>
+      </div>
+
+      <div class="gallery-label"><span>Build</span><span class="gl-note">Assembled hardware</span></div>
+      <div class="gallery g-4">
+        <figure><div class="frame tall"><img src="images/IMG_8455.jpeg" alt="Assembled Mk. II arm showing the shoulder pulley side" loading="lazy"></div><figcaption><b>Fig. 2.5</b> Assembled arm, pulley side</figcaption></figure>
+        <figure><div class="frame tall"><img src="images/IMG_8453.jpeg" alt="Mk. II arm on the workbench during assembly" loading="lazy"></div><figcaption><b>Fig. 2.6</b> On the bench during assembly</figcaption></figure>
+        <figure><div class="frame tall"><img src="images/IMG_8456.jpeg" alt="Rear view of the Mk. II arm showing the forearm mounted beside the upper arm" loading="lazy"></div><figcaption><b>Fig. 2.7</b> Rear view — side-mounted forearm</figcaption></figure>
+        <figure><div class="frame tall"><img src="images/mk2-arm-03.jpg" alt="Mk. II arm next to the laptop running its custom control app" loading="lazy"></div><figcaption><b>Fig. 2.8</b> Driven from the custom PC app</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">03</span><h3>Custom Arm-Mounted Light</h3></div>
       <div class="specs">
         <div><span class="k">Host</span><span class="v">Mk. I arm</span></div>
         <div><span class="k">Custom parts</span><span class="v">All except battery</span></div>
@@ -593,7 +680,7 @@
     </div>
 
     <div class="project">
-      <div class="project-head"><span class="project-num">03</span><h3>LIDAR Bird Deterrent</h3></div>
+      <div class="project-head"><span class="project-num">04</span><h3>LIDAR Bird Deterrent</h3></div>
       <div class="specs">
         <div><span class="k">Sensor</span><span class="v">LIDAR</span></div>
         <div><span class="k">Trigger</span><span class="v">Bird detected on railing</span></div>
@@ -614,32 +701,6 @@
           <div class="photo-slot"><img src="images/bird-deterrent-02.jpg" alt="CAD model of the drive gear" loading="lazy"></div>
           <div class="photo-slot"><img src="images/bird-deterrent-03.jpg" alt="CAD model of the belt clips" loading="lazy"></div>
           <div class="photo-slot"><img src="images/bird-deterrent-04.jpg" alt="CAD model of the LIDAR scanner mount" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head"><span class="project-num">04</span><h3>Robotic Arm — Mk. II</h3></div>
-      <div class="specs">
-        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
-        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
-        <div><span class="k">Actuation</span><span class="v">High-torque steppers, gear reduction</span></div>
-        <div><span class="k">Role</span><span class="v">Solo build</span></div>
-      </div>
-      <div class="project-body">
-        <div>
-          <p>A full scale-up of the Mk. I concept — 3D printed from scratch, down to a custom-built base to support the added size. Going bigger meant relearning the electrical side at a bigger scale: larger stepper motors, and getting genuinely comfortable with voltage and wattage tradeoffs while running custom wiring by hand, using speaker wire for the runs. To lift the extra weight, I used gear reduction and a rope-and-pulley tensioning system to trade speed for torque. I also built a companion computer application, with help from Claude, so I could drive the arm remotely from my PC instead of relying on onboard controls alone.</p>
-          <div class="tag-row project-skills">
-            <span class="tag">Gear Reduction</span>
-            <span class="tag">High-Torque Motor Control</span>
-            <span class="tag">Custom Wiring</span>
-            <span class="tag">Software Control App</span>
-          </div>
-        </div>
-        <div class="photo-slots">
-          <div class="photo-slot"><img src="images/mk2-arm-01.jpg" alt="CAD assembly of the Mk. II arm on its base" loading="lazy"></div>
-          <div class="photo-slot"><img src="images/mk2-arm-02.jpg" alt="CAD model of the wrist and gripper assembly" loading="lazy"></div>
-          <div class="photo-slot portrait solo"><img src="images/mk2-arm-03.jpg" alt="Finished Mk. II arm next to the laptop running its custom control app" loading="lazy"></div>
         </div>
       </div>
     </div>
@@ -701,7 +762,7 @@
 <footer>
   <div class="wrap footer-row">
     <span>Pearson Dukes · Mechanical Engineering</span>
-    <span>Rev. 2026.08 — Seattle, WA / San Luis Obispo, CA</span>
+    <span>Rev. 2026.11 — Seattle, WA / San Luis Obispo, CA</span>
   </div>
 </footer>
 </body>
