@@ -373,8 +373,63 @@
   .photo-slot:hover img { transform: scale(1.045); }
 
   /* ---------- project galleries ---------- */
-  .project-text p { color: var(--ink-soft); font-size: 15.5px; max-width: 72ch; }
-  .project-text p + p { margin-top: 12px; }
+  .points { list-style: none; margin: 0; padding: 0; max-width: 78ch; }
+  .points li {
+    display: grid;
+    grid-template-columns: 92px 1fr;
+    gap: 14px;
+    padding: 9px 0;
+    border-top: 1px solid var(--line);
+    color: var(--ink-soft);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .points li:first-child { border-top: none; padding-top: 0; }
+  .points li b {
+    font-family: var(--font-mono);
+    font-weight: 500;
+    font-size: 11px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent-strong);
+    padding-top: 3px;
+  }
+  @media (max-width: 480px) { .points li { grid-template-columns: 1fr; gap: 2px; } }
+  .gallery.g-3 { grid-template-columns: repeat(3, 1fr); }
+  @media (max-width: 700px) { .gallery.g-3 { grid-template-columns: 1fr 1fr; } }
+  .gallery .frame { position: relative; }
+  .gallery .frame.tall { aspect-ratio: 4 / 5; }
+  .pin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    font-weight: 500;
+    display: grid;
+    place-items: center;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.85);
+    pointer-events: none;
+    z-index: 2;
+  }
+  .gallery figcaption .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 5px; color: var(--ink-faint); }
+  .gallery figcaption .key > span { white-space: nowrap; }
+  .gallery figcaption .key i {
+    font-style: normal;
+    display: inline-grid;
+    place-items: center;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--accent);
+    color: #fff;
+    font-size: 9.5px;
+    margin-right: 6px;
+    vertical-align: 1px;
+  }
   .gallery-label {
     display: flex;
     align-items: baseline;
@@ -401,7 +456,6 @@
     border: 1px solid var(--line);
     background: var(--surface-2);
   }
-  .gallery .frame.tall { aspect-ratio: 3 / 4; }
   .gallery .frame.cad { background: #fff; }
   .gallery .frame.wide { aspect-ratio: 2 / 1; }
   .gallery .frame.wide img { object-position: 50% 63%; }
@@ -594,7 +648,71 @@
     <div class="sheet"><h2>Independent Projects</h2><span class="tag">Sheet 04 / 07</span></div>
 
     <div class="project">
-      <div class="project-head"><span class="project-num">01</span><h3>Robotic Arm — Mk. I</h3></div>
+      <div class="project-head"><span class="project-num">01</span><h3>Robotic Arm — Mk. II</h3></div>
+      <div class="specs">
+        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
+        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
+        <div><span class="k">Actuation</span><span class="v">High-torque steppers, belt reduction</span></div>
+        <div><span class="k">CAD</span><span class="v">Onshape</span></div>
+      </div>
+      <ul class="points">
+        <li><b>Goal</b>Scale my first arm up to a 3.5–4 ft build strong enough to carry the added weight.</li>
+        <li><b>Build</b>3D printed every structural part from scratch, plus a custom base sized for the bigger arm.</li>
+        <li><b>Drive</b>High-torque stepper motors with timing-belt reductions at the shoulder and elbow, trading speed for torque.</li>
+        <li><b>Wiring</b>Hand-wired the larger motors and worked through voltage and power tradeoffs at a bigger scale.</li>
+        <li><b>Control</b>Built a companion PC app, with help from Claude, to drive the arm remotely.</li>
+        <li><b>Redesign</b>Remodeled the full assembly in Onshape. The forearm now mounts beside the upper arm instead of inside a fork, so the elbow can swing further.</li>
+        <li><b>Next</b>Rebuilding with a stronger base after the original one broke in a fall, then adding a three-axis wrist, a two-servo gripper, magnetic joint encoders and an ESP32 controller.</li>
+      </ul>
+      <div class="tag-row project-skills">
+        <span class="tag">Onshape Assembly Design</span>
+        <span class="tag">Belt Reduction</span>
+        <span class="tag">High-Torque Motor Control</span>
+        <span class="tag">Custom Wiring</span>
+        <span class="tag">Software Control App</span>
+      </div>
+
+      <div class="gallery-label"><span>Design</span><span class="gl-note">Onshape assembly</span></div>
+      <div class="gallery g-2">
+        <figure>
+          <div class="frame cad">
+            <img src="images/mk2-cad-hero.jpg" alt="Onshape CAD assembly of the Mk. II arm, three-quarter view" loading="lazy">
+            <span class="pin" style="left:34%;top:78%">1</span>
+            <span class="pin" style="left:36%;top:38%">2</span>
+            <span class="pin" style="left:82%;top:30%">3</span>
+            <span class="pin" style="left:51%;top:83%">4</span>
+          </div>
+          <figcaption><b>Fig. 1.1</b> Full assembly<span class="key"><span><i>1</i>Shoulder belt reduction</span><span><i>2</i>Elbow belt drive and idler pulley</span><span><i>3</i>Gripper</span><span><i>4</i>Stepper motor drivers</span></span></figcaption>
+        </figure>
+        <figure><div class="frame cad"><img src="images/mk2-cad-side-full.jpg" alt="Onshape CAD side view of the Mk. II arm" loading="lazy"></div><figcaption><b>Fig. 1.2</b> Side view</figcaption></figure>
+        <figure>
+          <div class="frame cad wide">
+            <img src="images/mk2-cad-shoulder.jpg" alt="Close-up of the shoulder stepper motor and belt reduction in CAD" loading="lazy">
+            <span class="pin" style="left:31%;top:73%">A</span>
+            <span class="pin" style="left:44%;top:78%">B</span>
+          </div>
+          <figcaption><b>Fig. 1.3</b> Shoulder reduction<span class="key"><span><i>A</i>Small motor pulley</span><span><i>B</i>Large driven pulley</span></span></figcaption>
+        </figure>
+        <figure>
+          <div class="frame cad wide">
+            <img src="images/mk2-cad-elbow.jpg" alt="Close-up of the elbow belt drive and idler pulley in CAD" loading="lazy">
+            <span class="pin" style="left:37%;top:45%">A</span>
+            <span class="pin" style="left:43%;top:66%">B</span>
+          </div>
+          <figcaption><b>Fig. 1.4</b> Elbow drive<span class="key"><span><i>A</i>Idler pulley keeping the belt tight</span><span><i>B</i>Elbow motor pulley</span></span></figcaption>
+        </figure>
+      </div>
+
+      <div class="gallery-label"><span>Build</span><span class="gl-note">Assembled hardware</span></div>
+      <div class="gallery g-3">
+        <figure><div class="frame tall"><img src="images/mk2-build-01.jpg" alt="Assembled Mk. II arm showing the shoulder pulley side" loading="lazy"></div><figcaption><b>Fig. 1.5</b> Assembled arm, pulley side</figcaption></figure>
+        <figure><div class="frame tall"><img src="images/mk2-build-02.jpg" alt="Mk. II arm on the workbench during assembly" loading="lazy"></div><figcaption><b>Fig. 1.6</b> On the bench during assembly</figcaption></figure>
+        <figure><div class="frame tall"><img src="images/mk2-build-03.jpg" alt="Earlier Mk. II build next to the laptop running its custom control app" loading="lazy"></div><figcaption><b>Fig. 1.7</b> Driven from the custom PC app</figcaption></figure>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-head"><span class="project-num">02</span><h3>Robotic Arm — Mk. I</h3></div>
       <div class="specs">
         <div><span class="k">Reach</span><span class="v">1.5–2 ft</span></div>
         <div><span class="k">Control</span><span class="v">Arduino</span></div>
@@ -603,7 +721,12 @@
       </div>
       <div class="project-body">
         <div>
-          <p>My first end-to-end robotics build. I 3D modeled every joint and link, then learned — for the first time — how to mate CAD geometry to real hardware: motors, bearings, and an Arduino controller that actually had to move the thing. I wired and programmed it myself, applying electrical engineering fundamentals to get the motors and sensors talking to the board correctly, and used Claude as a coding assistant to speed up parts of the firmware.</p>
+          <ul class="points">
+            <li><b>Goal</b>My first end-to-end robotics build, from CAD to a working arm.</li>
+            <li><b>Design</b>Modeled every joint and link, then learned to fit real motors, bearings and an Arduino to the CAD geometry.</li>
+            <li><b>Wiring</b>Wired and programmed it myself, getting the motors and sensors talking to the board correctly.</li>
+            <li><b>Code</b>Used Claude as a coding assistant to speed up parts of the firmware.</li>
+          </ul>
           <div class="tag-row project-skills">
             <span class="tag">CAD Modeling</span>
             <span class="tag">Arduino</span>
@@ -619,43 +742,6 @@
     </div>
 
     <div class="project">
-      <div class="project-head"><span class="project-num">02</span><h3>Robotic Arm — Mk. II</h3></div>
-      <div class="specs">
-        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
-        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
-        <div><span class="k">Actuation</span><span class="v">High-torque steppers, belt reduction</span></div>
-        <div><span class="k">CAD</span><span class="v">Onshape</span></div>
-      </div>
-      <div class="project-text">
-        <p>A full scale-up of the Mk. I concept — 3D printed from scratch, down to a custom-built base to support the added size. Going bigger meant relearning the electrical side at a bigger scale: larger stepper motors, and getting genuinely comfortable with voltage and wattage tradeoffs while running custom wiring by hand. To lift the extra weight I traded speed for torque with reductions at the big joints, and I built a companion computer application, with help from Claude, so I could drive the arm remotely from my PC instead of relying on onboard controls alone.</p>
-        <p>The current revision was redesigned in Onshape. The shoulder and elbow are each driven by a stepper motor through a timing-belt reduction, with an idler pulley keeping the elbow belt tight, and the forearm mounts beside the upper arm instead of inside a fork so the elbow can swing further. Next up: a three-axis wrist, a 3D-printed two-servo gripper, magnetic encoders on the joints, and an ESP32 controller.</p>
-        <div class="tag-row project-skills">
-          <span class="tag">Onshape Assembly Design</span>
-          <span class="tag">Belt Reduction</span>
-          <span class="tag">High-Torque Motor Control</span>
-          <span class="tag">Custom Wiring</span>
-          <span class="tag">Software Control App</span>
-        </div>
-      </div>
-
-      <div class="gallery-label"><span>Design</span><span class="gl-note">Onshape assembly</span></div>
-      <div class="gallery g-2">
-        <figure><div class="frame cad"><img src="images/mk2-cad-hero.jpg" alt="Onshape CAD assembly of the Mk. II arm, three-quarter view" loading="lazy"></div><figcaption><b>Fig. 2.1</b> Full assembly, three-quarter view</figcaption></figure>
-        <figure><div class="frame cad"><img src="images/mk2-cad-side-full.jpg" alt="Onshape CAD side view of the Mk. II arm" loading="lazy"></div><figcaption><b>Fig. 2.2</b> Side view</figcaption></figure>
-        <figure><div class="frame cad wide"><img src="images/mk2-cad-shoulder.jpg" alt="Close-up of the shoulder stepper motor and belt reduction in CAD" loading="lazy"></div><figcaption><b>Fig. 2.3</b> Shoulder — stepper motor and belt reduction</figcaption></figure>
-        <figure><div class="frame cad wide"><img src="images/mk2-cad-elbow.jpg" alt="Close-up of the elbow belt drive and idler pulley in CAD" loading="lazy"></div><figcaption><b>Fig. 2.4</b> Elbow — belt drive and idler pulley</figcaption></figure>
-      </div>
-
-      <div class="gallery-label"><span>Build</span><span class="gl-note">Assembled hardware</span></div>
-      <div class="gallery g-4">
-        <figure><div class="frame tall"><img src="images/IMG_8455.jpeg" alt="Assembled Mk. II arm showing the shoulder pulley side" loading="lazy"></div><figcaption><b>Fig. 2.5</b> Assembled arm, pulley side</figcaption></figure>
-        <figure><div class="frame tall"><img src="images/IMG_8453.jpeg" alt="Mk. II arm on the workbench during assembly" loading="lazy"></div><figcaption><b>Fig. 2.6</b> On the bench during assembly</figcaption></figure>
-        <figure><div class="frame tall"><img src="images/IMG_8456.jpeg" alt="Rear view of the Mk. II arm showing the forearm mounted beside the upper arm" loading="lazy"></div><figcaption><b>Fig. 2.7</b> Rear view — side-mounted forearm</figcaption></figure>
-        <figure><div class="frame tall"><img src="images/mk2-arm-03.jpg" alt="Mk. II arm next to the laptop running its custom control app" loading="lazy"></div><figcaption><b>Fig. 2.8</b> Driven from the custom PC app</figcaption></figure>
-      </div>
-    </div>
-
-    <div class="project">
       <div class="project-head"><span class="project-num">03</span><h3>LIDAR Bird Deterrent</h3></div>
       <div class="specs">
         <div><span class="k">Sensor</span><span class="v">LIDAR</span></div>
@@ -665,7 +751,12 @@
       </div>
       <div class="project-body">
         <div>
-          <p>A practical fix for a real problem: birds kept landing — and leaving a mess — on the railing outside my house. I mounted a LIDAR sensor at the end of the railing to detect them; on detection, it triggers a motorized sweeper that runs the length of the railing and resets automatically. My first project combining sensing with automated, event-triggered mechanical action instead of manual control.</p>
+          <ul class="points">
+            <li><b>Problem</b>Birds kept landing on — and leaving a mess on — the railing outside my house.</li>
+            <li><b>Sensing</b>A LIDAR sensor mounted at the end of the railing detects when a bird lands.</li>
+            <li><b>Action</b>Detection triggers a motorized sweeper that runs the length of the railing, then resets automatically.</li>
+            <li><b>Takeaway</b>My first project combining sensing with automatic, event-triggered mechanical action instead of manual control.</li>
+          </ul>
           <div class="tag-row project-skills">
             <span class="tag">LIDAR / Sensor Integration</span>
             <span class="tag">Automation Logic</span>
@@ -691,7 +782,10 @@
       </div>
       <div class="project-body">
         <div>
-          <p>A lighting attachment I designed from scratch for the Mk. I arm — every part custom-built except the battery cell itself. A short side-project, but a useful one: it forced me to design an enclosure and integrate new hardware onto a system I hadn't built with add-ons in mind.</p>
+          <ul class="points">
+            <li><b>Build</b>A lighting attachment for the Mk. I arm, with every part custom-made except the battery cell.</li>
+            <li><b>Challenge</b>Designing an enclosure and adding new hardware to a system I hadn't built with add-ons in mind.</li>
+          </ul>
           <div class="tag-row project-skills">
             <span class="tag">Enclosure Design</span>
             <span class="tag">Hardware Integration</span>
