@@ -4,566 +4,41 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Pearson Dukes</title>
-<meta name="description" content="Pearson Dukes — Mechanical Engineering student at Cal Poly SLO. Independent robotics builds, CAD, and controls projects.">
+<meta name="description" content="Pearson Dukes — Mechanical Engineering student at Cal Poly SLO. Independent robotics builds, CAD, kinematics and controls projects.">
 <link rel="icon" href="data:,">
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap');
-
-  :root {
-    --bg: #efeee7;
-    --surface: #ffffff;
-    --surface-2: #e6e4da;
-    --ink: #1c1f22;
-    --ink-soft: #5b6167;
-    --ink-faint: #8a8f8f;
-    --line: #cfccc0;
-    --accent: #a85a1c;
-    --accent-strong: #8a4715;
-    --accent-soft: #ecd3b3;
-    --accent-ink: #fbf6ee;
-    --shadow: rgba(28, 31, 34, 0.08);
-
-    --font-display: 'Big Shoulders Display', 'Arial Narrow', sans-serif;
-    --font-body: 'IBM Plex Sans', -apple-system, 'Segoe UI', Roboto, sans-serif;
-    --font-mono: 'IBM Plex Mono', 'SFMono-Regular', Consolas, monospace;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #14171a;
-      --surface: #1c2023;
-      --surface-2: #22262a;
-      --ink: #e9e6de;
-      --ink-soft: #a2a7ab;
-      --ink-faint: #6c7275;
-      --line: #33383c;
-      --accent: #e2924c;
-      --accent-strong: #f0ac6e;
-      --accent-soft: #3d2c1c;
-      --accent-ink: #14171a;
-      --shadow: rgba(0, 0, 0, 0.35);
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --bg: #14171a;
-    --surface: #1c2023;
-    --surface-2: #22262a;
-    --ink: #e9e6de;
-    --ink-soft: #a2a7ab;
-    --ink-faint: #6c7275;
-    --line: #33383c;
-    --accent: #e2924c;
-    --accent-strong: #f0ac6e;
-    --accent-soft: #3d2c1c;
-    --accent-ink: #14171a;
-    --shadow: rgba(0, 0, 0, 0.35);
-  }
-
-  * { box-sizing: border-box; }
-
-  body {
-    background: var(--bg);
-    color: var(--ink);
-    font-family: var(--font-body);
-    line-height: 1.55;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  a { color: inherit; }
-
-  h1, h2, h3 {
-    font-family: var(--font-display);
-    font-weight: 700;
-    text-wrap: balance;
-    margin: 0;
-    letter-spacing: 0.01em;
-  }
-
-  .wrap {
-    max-width: 1080px;
-    margin: 0 auto;
-    padding: 0 28px;
-  }
-
-  @media (max-width: 640px) {
-    .wrap { padding: 0 18px; }
-  }
-
-  /* ---------- nav ---------- */
-  .nav {
-    position: sticky;
-    top: 0;
-    z-index: 20;
-    background: var(--bg);
-    border-bottom: 1px solid var(--line);
-  }
-  .nav-inner {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    height: 56px;
-  }
-  .nav-mark {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    letter-spacing: 0.04em;
-    color: var(--accent);
-  }
-  .nav-links {
-    display: flex;
-    gap: 22px;
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-  .nav-links a { text-decoration: none; color: var(--ink-soft); border-bottom: 1px solid transparent; padding-bottom: 3px; transition: color .15s, border-color .15s; }
-  .nav-links a:hover { color: var(--accent); border-color: var(--accent); }
-  @media (max-width: 620px) {
-    .nav-links { gap: 14px; }
-    .nav-links li:nth-child(2), .nav-links li:nth-child(4) { display: none; }
-  }
-
-  /* ---------- eyebrow / sheet labels ---------- */
-  .sheet {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    border-bottom: 1px solid var(--line);
-    padding-bottom: 10px;
-    margin-bottom: 34px;
-  }
-  .sheet h2 { font-size: clamp(28px, 4vw, 40px); }
-  .sheet .tag {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    color: var(--ink-faint);
-    letter-spacing: 0.04em;
-    white-space: nowrap;
-    padding-left: 16px;
-  }
-
-  section { padding: 64px 0; }
-  section + section { border-top: 1px solid var(--line); }
-
-  /* ---------- hero ---------- */
-  .hero { padding-top: 56px; }
-  .hero-eyebrow {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--accent);
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 18px;
-  }
-  .hero-eyebrow::before {
-    content: '';
-    width: 26px;
-    height: 1px;
-    background: var(--accent);
-  }
-  .hero h1 {
-    font-size: clamp(48px, 9vw, 92px);
-    line-height: 0.95;
-    letter-spacing: 0;
-  }
-  .hero-role {
-    font-family: var(--font-mono);
-    font-size: 14px;
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--ink-soft);
-    margin-top: 14px;
-  }
-  .hero p.lede {
-    max-width: 60ch;
-    font-size: 17px;
-    color: var(--ink-soft);
-    margin-top: 22px;
-  }
-  .chips {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    margin-top: 28px;
-  }
-  .chip {
-    font-family: var(--font-mono);
-    font-size: 12.5px;
-    text-decoration: none;
-    color: var(--ink);
-    border: 1px solid var(--line);
-    padding: 9px 14px;
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    transition: border-color .15s, color .15s, background .15s;
-  }
-  .chip:hover { border-color: var(--accent); color: var(--accent-strong); background: var(--accent-soft); }
-
-  /* title block */
-  .titleblock {
-    margin-top: 48px;
-    border: 1px solid var(--line);
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-  }
-  .titleblock div {
-    padding: 14px 18px;
-    border-left: 1px solid var(--line);
-  }
-  .titleblock div:first-child { border-left: none; }
-  .titleblock .k {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    display: block;
-    margin-bottom: 5px;
-  }
-  .titleblock .v { font-size: 14.5px; font-weight: 500; }
-  @media (max-width: 700px) {
-    .titleblock { grid-template-columns: repeat(2, 1fr); }
-    .titleblock div:nth-child(3) { border-left: none; }
-    .titleblock div:nth-child(3), .titleblock div:nth-child(4) { border-top: 1px solid var(--line); }
-  }
-
-  /* ---------- about / education ---------- */
-  .about-grid {
-    display: grid;
-    grid-template-columns: 1.1fr 0.9fr;
-    gap: 56px;
-    align-items: start;
-  }
-  @media (max-width: 780px) { .about-grid { grid-template-columns: 1fr; gap: 36px; } }
-  .about-grid p { color: var(--ink-soft); font-size: 16px; max-width: 56ch; }
-  .about-grid p + p { margin-top: 14px; }
-  .about-text { display: flow-root; }
-  .about-photo {
-    float: left;
-    width: 176px;
-    margin: 2px 26px 14px 0;
-    border: 1px solid var(--line);
-  }
-  .about-photo img { width: 100%; display: block; }
-  @media (max-width: 480px) {
-    .about-photo { float: none; width: 150px; margin: 0 0 18px; }
-  }
-
-  .edu-item { padding: 16px 0; border-top: 1px solid var(--line); }
-  .edu-item:first-child { border-top: none; padding-top: 0; }
-  .edu-item .school { font-weight: 600; font-size: 15.5px; }
-  .edu-item .deg { color: var(--ink-soft); font-size: 14px; margin-top: 3px; }
-  .edu-item .meta {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--ink-faint);
-    text-transform: uppercase;
-    letter-spacing: 0.03em;
-    margin-top: 8px;
-  }
-  .edu-item .course {
-    font-size: 13px;
-    color: var(--ink-soft);
-    margin-top: 8px;
-    line-height: 1.5;
-  }
-
-  /* ---------- skills ---------- */
-  .skill-groups {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 30px 40px;
-  }
-  @media (max-width: 700px) { .skill-groups { grid-template-columns: 1fr; } }
-  .skill-group .g-title {
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-    margin-bottom: 12px;
-  }
-  .tag-row { display: flex; flex-wrap: wrap; gap: 8px; }
-  .tag {
-    font-size: 13.5px;
-    background: var(--surface);
-    border: 1px solid var(--line);
-    padding: 7px 12px;
-  }
-
-  /* ---------- projects ---------- */
-  .project {
-    padding: 46px 0;
-  }
-  .project + .project { border-top: 1px solid var(--line); }
-  .project-head {
-    display: flex;
-    align-items: baseline;
-    gap: 16px;
-    margin-bottom: 18px;
-  }
-  .project-num {
-    font-family: var(--font-mono);
-    font-size: 15px;
-    color: var(--accent);
-  }
-  .project-head h3 { font-size: clamp(24px, 3.4vw, 32px); }
-
-  .specs {
-    display: grid;
-    grid-template-columns: repeat(4, auto);
-    gap: 22px;
-    margin-bottom: 20px;
-    padding-bottom: 20px;
-    border-bottom: 1px solid var(--line);
-  }
-  @media (max-width: 700px) { .specs { grid-template-columns: repeat(2, 1fr); } }
-  .specs .k {
-    font-family: var(--font-mono);
-    font-size: 10.5px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--ink-faint);
-    display: block;
-    margin-bottom: 4px;
-  }
-  .specs .v { font-size: 14px; font-weight: 500; }
-
-  .project-body {
-    display: grid;
-    grid-template-columns: 1.2fr 0.8fr;
-    gap: 36px;
-    align-items: start;
-  }
-  @media (max-width: 820px) { .project-body { grid-template-columns: 1fr; } }
-  .project-body p { color: var(--ink-soft); font-size: 15.5px; max-width: 62ch; }
-  .project-skills { margin-top: 16px; }
-
-  .photo-slots {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 10px;
-  }
-  @media (max-width: 480px) { .photo-slots { grid-template-columns: 1fr; } }
-  .photo-slot {
-    position: relative;
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-  }
-  .photo-slot.portrait { aspect-ratio: 3 / 4; }
-  .photo-slot.solo { grid-column: 1 / -1; max-width: 280px; margin: 0 auto; }
-  .photo-slot img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .4s ease;
-  }
-  .photo-slot:hover img { transform: scale(1.045); }
-
-  /* ---------- project galleries ---------- */
-  .points { list-style: none; margin: 0; padding: 0; max-width: 78ch; }
-  .points li {
-    display: grid;
-    grid-template-columns: 92px 1fr;
-    gap: 14px;
-    padding: 9px 0;
-    border-top: 1px solid var(--line);
-    color: var(--ink-soft);
-    font-size: 15px;
-    line-height: 1.5;
-  }
-  .points li:first-child { border-top: none; padding-top: 0; }
-  .points li b {
-    font-family: var(--font-mono);
-    font-weight: 500;
-    font-size: 11px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-    padding-top: 3px;
-  }
-  @media (max-width: 480px) { .points li { grid-template-columns: 1fr; gap: 2px; } }
-  .gallery.g-3 { grid-template-columns: repeat(3, 1fr); }
-  @media (max-width: 700px) { .gallery.g-3 { grid-template-columns: 1fr 1fr; } }
-  .gallery .frame { position: relative; }
-  .gallery .frame.tall { aspect-ratio: 4 / 5; }
-  .pin {
-    position: absolute;
-    transform: translate(-50%, -50%);
-    width: 22px;
-    height: 22px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    font-weight: 500;
-    display: grid;
-    place-items: center;
-    box-shadow: 0 0 0 3px rgba(255,255,255,0.85);
-    pointer-events: none;
-    z-index: 2;
-  }
-  .gallery figcaption .key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin-top: 5px; color: var(--ink-faint); }
-  .gallery figcaption .key > span { white-space: nowrap; }
-  .gallery figcaption .key i {
-    font-style: normal;
-    display: inline-grid;
-    place-items: center;
-    width: 16px; height: 16px;
-    border-radius: 50%;
-    background: var(--accent);
-    color: #fff;
-    font-size: 9.5px;
-    margin-right: 6px;
-    vertical-align: 1px;
-  }
-  .gallery-label {
-    display: flex;
-    align-items: baseline;
-    justify-content: space-between;
-    margin: 38px 0 14px;
-    padding-bottom: 8px;
-    border-bottom: 1px dashed var(--line);
-    font-family: var(--font-mono);
-    font-size: 12px;
-    letter-spacing: 0.06em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-  }
-  .gallery-label .gl-note { color: var(--ink-faint); }
-  .gallery { display: grid; gap: 14px; }
-  .gallery.g-2 { grid-template-columns: repeat(2, 1fr); }
-  .gallery.g-4 { grid-template-columns: repeat(4, 1fr); }
-  @media (max-width: 820px) { .gallery.g-4 { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 560px) { .gallery.g-2 { grid-template-columns: 1fr; } }
-  .gallery figure { margin: 0; }
-  .gallery .frame {
-    aspect-ratio: 4 / 3;
-    overflow: hidden;
-    border: 1px solid var(--line);
-    background: var(--surface-2);
-  }
-  .gallery .frame.cad { background: #fff; }
-  .gallery .frame.wide { aspect-ratio: 2 / 1; }
-  .gallery .frame.wide img { object-position: 50% 63%; }
-  .gallery .frame img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform .4s ease;
-  }
-  .gallery .frame:hover img { transform: scale(1.04); }
-  .gallery figcaption {
-    font-family: var(--font-mono);
-    font-size: 11.5px;
-    color: var(--ink-soft);
-    margin-top: 8px;
-    line-height: 1.45;
-  }
-  .gallery figcaption b { color: var(--accent); font-weight: 500; margin-right: 6px; }
-
-  /* ---------- additional experience ---------- */
-  .exp-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1px;
-    background: var(--line);
-    border: 1px solid var(--line);
-  }
-  @media (max-width: 780px) { .exp-grid { grid-template-columns: 1fr; } }
-  .exp-card {
-    background: var(--surface);
-    padding: 26px 24px;
-  }
-  .exp-card .org {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    letter-spacing: 0.04em;
-    text-transform: uppercase;
-    color: var(--accent-strong);
-    margin-bottom: 10px;
-  }
-  .exp-card h4 { font-family: var(--font-body); font-weight: 600; font-size: 16.5px; margin: 0 0 10px; }
-  .exp-card p { font-size: 14px; color: var(--ink-soft); margin: 0; }
-
-  /* ---------- leadership ---------- */
-  .leader-card {
-    border: 1px solid var(--line);
-    padding: 30px 32px;
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 26px;
-    align-items: start;
-  }
-  @media (max-width: 600px) { .leader-card { grid-template-columns: 1fr; } }
-  .leader-card .badge {
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--accent);
-    border: 1px solid var(--accent);
-    padding: 6px 10px;
-    white-space: nowrap;
-    height: fit-content;
-  }
-  .leader-card h4 { font-family: var(--font-body); font-weight: 600; font-size: 17px; margin: 0 0 8px; }
-  .leader-card p { color: var(--ink-soft); font-size: 14.5px; margin: 0; max-width: 58ch; }
-
-  /* ---------- contact / footer ---------- */
-  .contact-cta h2 { font-size: clamp(32px, 5.5vw, 52px); max-width: 16ch; }
-  .contact-cta p { color: var(--ink-soft); font-size: 16px; margin-top: 16px; max-width: 50ch; }
-  footer {
-    border-top: 1px solid var(--line);
-    padding: 22px 0 36px;
-  }
-  .footer-row {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    gap: 10px;
-    font-family: var(--font-mono);
-    font-size: 11px;
-    color: var(--ink-faint);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
-  }
-
-</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body id="top">
 <nav class="nav">
   <div class="wrap nav-inner">
-    <span class="nav-mark">[ PEARSON DUKES ]</span>
+    <a class="nav-mark" href="#top">[ PEARSON DUKES ]</a>
     <ul class="nav-links">
-      <li><a href="#about">About</a></li>
-      <li><a href="#skills">Skills</a></li>
-      <li><a href="#projects">Projects</a></li>
-      <li><a href="#experience">Experience</a></li>
+      <li class="hide-sm"><a href="#about">About</a></li>
+      <li class="hide-sm"><a href="#skills">Skills</a></li>
+      <li class="dropdown">
+        <button class="dd-toggle" aria-expanded="false" aria-haspopup="true">Projects <span class="caret">▾</span></button>
+        <ul class="dd-menu">
+          <li><a href="robotic-arm-v2.html"><span class="n">01</span>Robotic Arm V2<small>CAD, kinematics, electrical</small></a></li>
+          <li><a href="robotic-arm-v1.html"><span class="n">02</span>Robotic Arm V1<small>My first end-to-end build</small></a></li>
+          <li><a href="bird-deterrent.html"><span class="n">03</span>LIDAR Bird Deterrent<small>Sensing + automatic sweeper</small></a></li>
+          <li><a href="arm-light.html"><span class="n">04</span>Custom Arm-Mounted Light<small>Add-on attachment for V1</small></a></li>
+          <li><a class="dd-all" href="#projects">All projects →</a></li>
+        </ul>
+      </li>
+      <li class="hide-sm"><a href="#experience">Experience</a></li>
       <li><a href="#contact">Contact</a></li>
     </ul>
   </div>
 </nav>
-
 <header class="hero">
   <div class="wrap">
     <div class="hero-eyebrow">Sheet 01 / 07 — Mechanical &amp; Robotics Portfolio</div>
     <h1>PEARSON<br>DUKES</h1>
     <div class="hero-role">Mechanical Engineering Student — Cal Poly, San Luis Obispo</div>
-    <p class="lede">I like machines that do something. Between class I design, wire, and code independent robotics builds from scratch — CAD to Arduino to finished mechanism — and spent two years captaining a varsity basketball team before that. Looking for an internship where I can put both to work.</p>
+    <p class="lede">I like machines that do something. Between class I design, wire, and code independent robotics builds from scratch — CAD to wiring to code to finished mechanism — and spent two years captaining a varsity basketball team before that. Looking for an internship where I can put both to work.</p>
     <div class="chips">
       <a class="chip" href="mailto:pearsonedukes@gmail.com">✉ pearsonedukes@gmail.com</a>
       <a class="chip" href="tel:12069633117">☎ 206-963-3117</a>
@@ -613,22 +88,36 @@
         <div class="g-title">Design &amp; Fabrication</div>
         <div class="tag-row">
           <span class="tag">Onshape &amp; FreeCAD Modeling</span>
-          <span class="tag">3D Printing &amp; Prototyping</span>
+          <span class="tag">Assembly Design</span>
+          <span class="tag">3D Printing (PETG / PLA)</span>
+          <span class="tag">Belt &amp; Pulley Drives</span>
           <span class="tag">Metal Casting</span>
         </div>
       </div>
       <div class="skill-group">
         <div class="g-title">Electrical &amp; Controls</div>
         <div class="tag-row">
-          <span class="tag">Arduino Programming</span>
-          <span class="tag">Stepper &amp; Servo Motor Control</span>
+          <span class="tag">ESP32 &amp; Arduino</span>
+          <span class="tag">Stepper Drivers &amp; Motor Control</span>
+          <span class="tag">Power Supply &amp; Voltage Planning</span>
           <span class="tag">Custom Wiring &amp; Circuits</span>
+          <span class="tag">Magnetic Encoders</span>
           <span class="tag">LIDAR / Sensor Integration</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="g-title">Robotics &amp; Analysis</div>
+        <div class="tag-row">
+          <span class="tag">Forward Kinematics</span>
+          <span class="tag">Inverse Kinematics</span>
+          <span class="tag">Coordinate Transforms</span>
+          <span class="tag">Torque &amp; Load Calculations</span>
         </div>
       </div>
       <div class="skill-group">
         <div class="g-title">Software</div>
         <div class="tag-row">
+          <span class="tag">C++ (Arduino)</span>
           <span class="tag">Java (OOP)</span>
           <span class="tag">AI-Assisted Development</span>
         </div>
@@ -646,159 +135,48 @@
 <section id="projects">
   <div class="wrap">
     <div class="sheet"><h2>Independent Projects</h2><span class="tag">Sheet 04 / 07</span></div>
-
-    <div class="project">
-      <div class="project-head"><span class="project-num">01</span><h3>Robotic Arm — Mk. II</h3></div>
-      <div class="specs">
-        <div><span class="k">Reach</span><span class="v">3.5–4 ft</span></div>
-        <div><span class="k">Control</span><span class="v">Arduino + custom PC app</span></div>
-        <div><span class="k">Actuation</span><span class="v">High-torque steppers, belt reduction</span></div>
-        <div><span class="k">CAD</span><span class="v">Onshape</span></div>
-      </div>
-      <ul class="points">
-        <li><b>Goal</b>Scale my first arm up to a 3.5–4 ft build strong enough to carry the added weight.</li>
-        <li><b>Build</b>3D printed every structural part from scratch, plus a custom base sized for the bigger arm.</li>
-        <li><b>Drive</b>High-torque stepper motors with timing-belt reductions at the shoulder and elbow, trading speed for torque.</li>
-        <li><b>Wiring</b>Hand-wired the larger motors and worked through voltage and power tradeoffs at a bigger scale.</li>
-        <li><b>Control</b>Built a companion PC app, with help from Claude, to drive the arm remotely.</li>
-        <li><b>Redesign</b>Remodeled the full assembly in Onshape. The forearm now mounts beside the upper arm instead of inside a fork, so the elbow can swing further.</li>
-        <li><b>Next</b>Rebuilding with a stronger base after the original one broke in a fall, then adding a three-axis wrist, a two-servo gripper, magnetic joint encoders and an ESP32 controller.</li>
-      </ul>
-      <div class="tag-row project-skills">
-        <span class="tag">Onshape Assembly Design</span>
-        <span class="tag">Belt Reduction</span>
-        <span class="tag">High-Torque Motor Control</span>
-        <span class="tag">Custom Wiring</span>
-        <span class="tag">Software Control App</span>
-      </div>
-
-      <div class="gallery-label"><span>Design</span><span class="gl-note">Onshape assembly</span></div>
-      <div class="gallery g-2">
-        <figure>
-          <div class="frame cad">
-            <img src="images/mk2-cad-hero.jpg" alt="Onshape CAD assembly of the Mk. II arm, three-quarter view" loading="lazy">
-            <span class="pin" style="left:34%;top:78%">1</span>
-            <span class="pin" style="left:36%;top:38%">2</span>
-            <span class="pin" style="left:82%;top:30%">3</span>
-            <span class="pin" style="left:51%;top:83%">4</span>
-          </div>
-          <figcaption><b>Fig. 1.1</b> Full assembly<span class="key"><span><i>1</i>Shoulder belt reduction</span><span><i>2</i>Elbow belt drive and idler pulley</span><span><i>3</i>Gripper</span><span><i>4</i>Stepper motor drivers</span></span></figcaption>
-        </figure>
-        <figure><div class="frame cad"><img src="images/mk2-cad-side-full.jpg" alt="Onshape CAD side view of the Mk. II arm" loading="lazy"></div><figcaption><b>Fig. 1.2</b> Side view</figcaption></figure>
-        <figure>
-          <div class="frame cad wide">
-            <img src="images/mk2-cad-shoulder.jpg" alt="Close-up of the shoulder stepper motor and belt reduction in CAD" loading="lazy">
-            <span class="pin" style="left:31%;top:73%">A</span>
-            <span class="pin" style="left:44%;top:78%">B</span>
-          </div>
-          <figcaption><b>Fig. 1.3</b> Shoulder reduction<span class="key"><span><i>A</i>Small motor pulley</span><span><i>B</i>Large driven pulley</span></span></figcaption>
-        </figure>
-        <figure>
-          <div class="frame cad wide">
-            <img src="images/mk2-cad-elbow.jpg" alt="Close-up of the elbow belt drive and idler pulley in CAD" loading="lazy">
-            <span class="pin" style="left:37%;top:45%">A</span>
-            <span class="pin" style="left:43%;top:66%">B</span>
-          </div>
-          <figcaption><b>Fig. 1.4</b> Elbow drive<span class="key"><span><i>A</i>Idler pulley keeping the belt tight</span><span><i>B</i>Elbow motor pulley</span></span></figcaption>
-        </figure>
-      </div>
-
-      <div class="gallery-label"><span>Build</span><span class="gl-note">Assembled hardware</span></div>
-      <div class="gallery g-3">
-        <figure><div class="frame tall"><img src="images/mk2-build-01.jpg" alt="Assembled Mk. II arm showing the shoulder pulley side" loading="lazy"></div><figcaption><b>Fig. 1.5</b> Assembled arm, pulley side</figcaption></figure>
-        <figure><div class="frame tall"><img src="images/mk2-build-02.jpg" alt="Mk. II arm on the workbench during assembly" loading="lazy"></div><figcaption><b>Fig. 1.6</b> On the bench during assembly</figcaption></figure>
-        <figure><div class="frame tall"><img src="images/mk2-build-03.jpg" alt="Earlier Mk. II build next to the laptop running its custom control app" loading="lazy"></div><figcaption><b>Fig. 1.7</b> Driven from the custom PC app</figcaption></figure>
-      </div>
+    <div class="cards">
+      <a class="card feature" href="robotic-arm-v2.html">
+        <div class="thumb cad"><img src="images/v2-cad-hero.jpg" alt="Onshape model of Robotic Arm V2" loading="lazy"></div>
+        <div class="body">
+          <span class="num">01<span class="new-badge">Updated</span></span>
+          <h3>Robotic Arm V2</h3>
+          <p>A 1-meter, 6-axis arm I designed in Onshape, printed in PETG, wired to an ESP32 and stepper drivers, and programmed with forward and inverse kinematics I worked out by hand.</p>
+          <div class="tag-row"><span class="tag">Onshape</span><span class="tag">Kinematics</span><span class="tag">ESP32</span><span class="tag">Belt Drives</span><span class="tag">Wiring</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="robotic-arm-v1.html">
+        <div class="thumb"><img src="images/mk1-arm-01.jpg" alt="Robotic Arm V1 gripping a test object" loading="lazy"></div>
+        <div class="body">
+          <span class="num">02</span>
+          <h3>Robotic Arm V1</h3>
+          <p>My first end-to-end build: CAD, wiring and Arduino code for a 1.5–2 ft stepper and servo arm.</p>
+          <div class="tag-row"><span class="tag">CAD</span><span class="tag">Arduino</span><span class="tag">Motor Wiring</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="bird-deterrent.html">
+        <div class="thumb"><img src="images/bird-deterrent-01.jpg" alt="CAD of the railing slider mechanism" loading="lazy"></div>
+        <div class="body">
+          <span class="num">03</span>
+          <h3>LIDAR Bird Deterrent</h3>
+          <p>A LIDAR sensor spots birds landing on my railing and triggers a motorized sweeper that resets itself.</p>
+          <div class="tag-row"><span class="tag">LIDAR</span><span class="tag">Automation</span><span class="tag">Mechanisms</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
+      <a class="card" href="arm-light.html">
+        <div class="thumb"><img src="images/light-attachment-01.jpg" alt="CAD of the custom light housing" loading="lazy"></div>
+        <div class="body">
+          <span class="num">04</span>
+          <h3>Custom Arm-Mounted Light</h3>
+          <p>A lighting attachment for the V1 arm. I made every part except the battery cell.</p>
+          <div class="tag-row"><span class="tag">Enclosures</span><span class="tag">Integration</span><span class="tag">Wiring</span></div>
+          <span class="more">View project →</span>
+        </div>
+      </a>
     </div>
-
-    <div class="project">
-      <div class="project-head"><span class="project-num">02</span><h3>Robotic Arm — Mk. I</h3></div>
-      <div class="specs">
-        <div><span class="k">Reach</span><span class="v">1.5–2 ft</span></div>
-        <div><span class="k">Control</span><span class="v">Arduino</span></div>
-        <div><span class="k">Actuation</span><span class="v">Stepper + servo motors</span></div>
-        <div><span class="k">Role</span><span class="v">Solo build</span></div>
-      </div>
-      <div class="project-body">
-        <div>
-          <ul class="points">
-            <li><b>Goal</b>My first end-to-end robotics build, from CAD to a working arm.</li>
-            <li><b>Design</b>Modeled every joint and link, then learned to fit real motors, bearings and an Arduino to the CAD geometry.</li>
-            <li><b>Wiring</b>Wired and programmed it myself, getting the motors and sensors talking to the board correctly.</li>
-            <li><b>Code</b>Used Claude as a coding assistant to speed up parts of the firmware.</li>
-          </ul>
-          <div class="tag-row project-skills">
-            <span class="tag">CAD Modeling</span>
-            <span class="tag">Arduino</span>
-            <span class="tag">Motor Wiring</span>
-            <span class="tag">EE Fundamentals</span>
-          </div>
-        </div>
-        <div class="photo-slots">
-          <div class="photo-slot portrait"><img src="images/mk1-arm-01.jpg" alt="Mk. I robotic arm gripping a test object on the workbench" loading="lazy"></div>
-          <div class="photo-slot portrait"><img src="images/mk1-arm-02.jpg" alt="Mk. I arm wired to a laptop for programming" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head"><span class="project-num">03</span><h3>LIDAR Bird Deterrent</h3></div>
-      <div class="specs">
-        <div><span class="k">Sensor</span><span class="v">LIDAR</span></div>
-        <div><span class="k">Trigger</span><span class="v">Bird detected on railing</span></div>
-        <div><span class="k">Actuation</span><span class="v">Motorized sweeper</span></div>
-        <div><span class="k">Role</span><span class="v">Solo build</span></div>
-      </div>
-      <div class="project-body">
-        <div>
-          <ul class="points">
-            <li><b>Problem</b>Birds kept landing on — and leaving a mess on — the railing outside my house.</li>
-            <li><b>Sensing</b>A LIDAR sensor mounted at the end of the railing detects when a bird lands.</li>
-            <li><b>Action</b>Detection triggers a motorized sweeper that runs the length of the railing, then resets automatically.</li>
-            <li><b>Takeaway</b>My first project combining sensing with automatic, event-triggered mechanical action instead of manual control.</li>
-          </ul>
-          <div class="tag-row project-skills">
-            <span class="tag">LIDAR / Sensor Integration</span>
-            <span class="tag">Automation Logic</span>
-            <span class="tag">Mechanism Design</span>
-          </div>
-        </div>
-        <div class="photo-slots">
-          <div class="photo-slot"><img src="images/bird-deterrent-01.jpg" alt="CAD model of the railing slider mechanism" loading="lazy"></div>
-          <div class="photo-slot"><img src="images/bird-deterrent-02.jpg" alt="CAD model of the drive gear" loading="lazy"></div>
-          <div class="photo-slot"><img src="images/bird-deterrent-03.jpg" alt="CAD model of the belt clips" loading="lazy"></div>
-          <div class="photo-slot"><img src="images/bird-deterrent-04.jpg" alt="CAD model of the LIDAR scanner mount" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-
-    <div class="project">
-      <div class="project-head"><span class="project-num">04</span><h3>Custom Arm-Mounted Light</h3></div>
-      <div class="specs">
-        <div><span class="k">Host</span><span class="v">Mk. I arm</span></div>
-        <div><span class="k">Custom parts</span><span class="v">All except battery</span></div>
-        <div><span class="k">Type</span><span class="v">Add-on attachment</span></div>
-        <div><span class="k">Role</span><span class="v">Solo build</span></div>
-      </div>
-      <div class="project-body">
-        <div>
-          <ul class="points">
-            <li><b>Build</b>A lighting attachment for the Mk. I arm, with every part custom-made except the battery cell.</li>
-            <li><b>Challenge</b>Designing an enclosure and adding new hardware to a system I hadn't built with add-ons in mind.</li>
-          </ul>
-          <div class="tag-row project-skills">
-            <span class="tag">Enclosure Design</span>
-            <span class="tag">Hardware Integration</span>
-            <span class="tag">Electrical Wiring</span>
-          </div>
-        </div>
-        <div class="photo-slots">
-          <div class="photo-slot"><img src="images/light-attachment-01.jpg" alt="CAD model of the custom light housing" loading="lazy"></div>
-          <div class="photo-slot"><img src="images/light-attachment-02.jpg" alt="CAD model of the light housing's hinged door" loading="lazy"></div>
-        </div>
-      </div>
-    </div>
-
   </div>
 </section>
 
@@ -853,11 +231,13 @@
   </div>
 </section>
 
+
 <footer>
   <div class="wrap footer-row">
     <span>Pearson Dukes · Mechanical Engineering</span>
-    <span>Rev. 2026.11 — Seattle, WA / San Luis Obispo, CA</span>
+    <span>Rev. 2026.12 — Seattle, WA / San Luis Obispo, CA</span>
   </div>
 </footer>
+<script src="js/site.js"></script>
 </body>
 </html>

@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Robotic Arm V2 — Pearson Dukes</title>
+<meta name="description" content="Robotic Arm V2: a 6-axis, 3D-printed, belt-driven arm with hand-derived forward and inverse kinematics, an ESP32 controller and 36 V stepper drivers.">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+</head>
+<body id="top">
+<nav class="nav">
+  <div class="wrap nav-inner">
+    <a class="nav-mark" href="index.html">[ PEARSON DUKES ]</a>
+    <ul class="nav-links">
+      <li class="hide-sm"><a href="index.html#about">About</a></li>
+      <li class="hide-sm"><a href="index.html#skills">Skills</a></li>
+      <li class="dropdown">
+        <button class="dd-toggle" aria-expanded="false" aria-haspopup="true">Projects <span class="caret">▾</span></button>
+        <ul class="dd-menu">
+          <li><a href="robotic-arm-v2.html"><span class="n">01</span>Robotic Arm V2<small>CAD, kinematics, electrical</small></a></li>
+          <li><a href="robotic-arm-v1.html"><span class="n">02</span>Robotic Arm V1<small>My first end-to-end build</small></a></li>
+          <li><a href="bird-deterrent.html"><span class="n">03</span>LIDAR Bird Deterrent<small>Sensing + automatic sweeper</small></a></li>
+          <li><a href="arm-light.html"><span class="n">04</span>Custom Arm-Mounted Light<small>Add-on attachment for V1</small></a></li>
+          <li><a class="dd-all" href="index.html#projects">All projects →</a></li>
+        </ul>
+      </li>
+      <li class="hide-sm"><a href="index.html#experience">Experience</a></li>
+      <li><a href="index.html#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="p-hero">
+  <div class="wrap">
+    <a class="crumb" href="index.html#projects">← All projects</a>
+    <h1>ROBOTIC ARM V2</h1>
+    <p class="lede">A 6-axis, belt-driven arm I designed, printed, wired and programmed myself.</p>
+    <div class="specs"><div><span class="k">Reach</span><span class="v">1.03 m (shoulder to gripper)</span></div><div><span class="k">Weight</span><span class="v">≈ 17–18 kg (est.)</span></div><div><span class="k">Joints</span><span class="v">6 + gripper</span></div><div><span class="k">Controller</span><span class="v">ESP32</span></div><div><span class="k">Power</span><span class="v">36 V + 5 V</span></div><div><span class="k">CAD</span><span class="v">Onshape</span></div></div>
+    <div class="jump">
+      <a href="#design">Design</a><a href="#redesign">Redesign</a><a href="#torque">Motor sizing</a>
+      <a href="#kinematics">Kinematics</a><a href="#electrical">Electrical</a><a href="#build">Build</a>
+    </div>
+  </div>
+</header>
+<section class="p-sec" id="design">
+  <div class="wrap">
+    <div class="sheet"><h2>Design</h2></div>
+    <p class="intro">Every structural part is printed in PETG. Steppers drive the shoulder and elbow through HTD 5M belt reductions, and the forearm sits beside the upper arm instead of inside a fork so the elbow can swing further.</p>
+    <div class="gallery g-2">
+      <figure><a class="zoomable" href="images/v2-cad-hero.jpg"><div class="frame cad fit"><img src="images/v2-cad-hero.jpg" alt="Onshape assembly of Robotic Arm V2, three-quarter view from the belt side" loading="lazy"><span class="pin" style="left:55%;top:57%">1</span><span class="pin" style="left:32.5%;top:32%">2</span><span class="pin" style="left:70%;top:18%">3</span><span class="pin" style="left:50%;top:83%">4</span></div></a><figcaption><b>Fig. 1</b> Full assembly<span class="key"><span><i>1</i>Shoulder belt reduction</span><span><i>2</i>Elbow belt drive and idler</span><span><i>3</i>3-axis wrist and gripper</span><span><i>4</i>Printed base</span></span></figcaption></figure>
+      <figure><a class="zoomable" href="images/v2-cad-side.jpg"><div class="frame cad fit"><img src="images/v2-cad-side.jpg" alt="Side view of Robotic Arm V2 in Onshape" loading="lazy"></div></a><figcaption><b>Fig. 2</b> Side view</figcaption></figure>
+      <figure><a class="zoomable" href="images/v2-cad-shoulder.jpg"><div class="frame cad wide fit"><img src="images/v2-cad-shoulder.jpg" alt="Close-up of the shoulder stepper motor and belt reduction" loading="lazy"><span class="pin" style="left:33.7%;top:50%">A</span><span class="pin" style="left:55%;top:43%">B</span></div></a><figcaption><b>Fig. 3</b> Shoulder reduction<span class="key"><span><i>A</i>Motor pulley</span><span><i>B</i>Driven pulley</span></span></figcaption></figure>
+      <figure><a class="zoomable" href="images/v2-cad-elbow.jpg"><div class="frame cad wide fit"><img src="images/v2-cad-elbow.jpg" alt="Close-up of the elbow belt drive, idler pulley and elbow joint" loading="lazy"><span class="pin" style="left:22.5%;top:63.7%">A</span><span class="pin" style="left:36.2%;top:71%">B</span><span class="pin" style="left:15.8%;top:30.7%">C</span></div></a><figcaption><b>Fig. 4</b> Elbow drive<span class="key"><span><i>A</i>Idler</span><span><i>B</i>Motor pulley</span><span><i>C</i>Joint encoder</span></span></figcaption></figure>
+      <figure><a class="zoomable" href="images/v2-cad-wrist.jpg"><div class="frame cad fit"><img src="images/v2-cad-wrist.jpg" alt="Close-up of the wrist and two-servo gripper" loading="lazy"></div></a><figcaption><b>Fig. 5</b> Wrist and gripper</figcaption></figure>
+      <figure><a class="zoomable" href="images/v2-cad-base.jpg"><div class="frame cad fit"><img src="images/v2-cad-base.jpg" alt="The new four-legged printed base" loading="lazy"></div></a><figcaption><b>Fig. 6</b> Base</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="redesign">
+  <div class="wrap">
+    <div class="sheet"><h2>Redesign</h2></div>
+    <p class="intro">The arm fell off my desk and broke its base, so I redesigned it.</p>
+    <div class="gallery g-2 ba">
+      <figure><a class="zoomable" href="images/v2-before-side.jpg"><div class="frame cad fit" style="position:relative"><span class="label">Before</span><img src="images/v2-before-side.jpg" alt="First V2 design with the steel base plate" loading="lazy"></div></a></figure>
+      <figure><a class="zoomable" href="images/v2-cad-side.jpg"><div class="frame cad fit" style="position:relative"><span class="label after">After</span><img src="images/v2-cad-side.jpg" alt="Redesigned V2 with the printed four-legged base" loading="lazy"></div></a></figure>
+    </div>
+    <ul class="points" style="margin-top:22px">
+      <li><b>Base</b>Swapped the heavy steel plate (hard to machine without the right tools) for a printed four-leg base and turntable.</li>
+      <li><b>Shoulder</b>New shoulder shaft with a metal pipe through the joint.</li>
+      <li><b>Pulleys</b>Printed test tooth profiles until the teeth actually gripped the belt.</li>
+      <li><b>Wrist</b>Added a 3-axis wrist and a two-servo gripper.</li>
+    </ul>
+  </div>
+</section>
+<section class="p-sec" id="torque">
+  <div class="wrap">
+    <div class="sheet"><h2>Motor Sizing</h2></div>
+    <div class="two-col">
+      <div>
+        <p class="intro" style="margin-bottom:14px">Worst case is the arm held straight out.</p>
+        <div class="eq">
+          m = 2.39 kg + 1.81 kg = 4.20 kg<br>
+          r = 0.656 m <span class="c">(shoulder to center of mass)</span><br>
+          τ = m · g · r = 4.20 × 9.81 × 0.656 = <span class="r">27 N·m</span>
+        </div>
+        <p class="intro" style="margin-top:14px">The shoulder gets 36 N·m through its belt reduction.</p>
+      </div>
+      <div class="tbl-wrap">
+        <table class="tbl">
+          <thead><tr><th>Joint</th><th>Motor</th><th>Torque at joint</th></tr></thead>
+          <tbody>
+            <tr><td>Shoulder</td><td>12 N·m NEMA 34 + belt</td><td class="num">36 N·m</td></tr>
+            <tr><td>Elbow</td><td>Lin 8718S NEMA 34 (3.1 N·m) + belt</td><td class="num">6 N·m</td></tr>
+            <tr><td>Wrist 1</td><td>NEMA 17 + 5:1 planetary</td><td class="num">≈ 2.3 N·m</td></tr>
+            <tr><td>Wrist 2, 3</td><td>NEMA 17, 59 N·cm</td><td class="num">0.59 N·m</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="kinematics">
+  <div class="wrap">
+    <div class="sheet"><h2>Kinematics</h2></div>
+    <p class="intro">I modeled the shoulder, elbow and wrist as a 3-link planar arm using the joint spacing from my CAD (463.5, 325.4 and 240.7 mm). I worked out forward kinematics with homogeneous transforms and inverse kinematics by hand, then coded the transforms in Arduino C++.</p>
+    <div class="gallery g-1">
+      <figure><a class="zoomable" href="images/notes-arm-fk.jpg"><div class="frame notes auto"><img src="images/notes-arm-fk.jpg" alt="Handwritten notes: link lengths, masses, motor torque table and joint frames for my arm" loading="lazy"></div></a><figcaption><b>Fig. 7</b> Link lengths, masses, torque table and joint frames</figcaption></figure>
+    </div>
+    <div class="gallery g-2" style="margin-top:14px">
+      <figure><a class="zoomable" href="images/notes-ik-setup.jpg"><div class="frame notes auto"><img src="images/notes-ik-setup.jpg" alt="Handwritten notes setting up inverse kinematics with transforms" loading="lazy"></div></a><figcaption><b>Fig. 8</b> Inverse kinematics setup</figcaption></figure>
+      <figure><a class="zoomable" href="images/notes-ik-solve.jpg"><div class="frame notes auto"><img src="images/notes-ik-solve.jpg" alt="Handwritten notes solving for each joint angle, with two possible solutions" loading="lazy"></div></a><figcaption><b>Fig. 9</b> Solving the joint angles (two solutions)</figcaption></figure>
+    </div>
+    <h3 class="sub">Code</h3>
+    <div class="gallery code-row">
+      <figure><a class="zoomable" href="images/code-fk-1.png"><div class="frame code auto"><img src="images/code-fk-1.png" alt="Arduino code: setup builds one transform per joint and multiplies them" loading="lazy"></div></a><figcaption><b>Fig. 10</b> One transform per joint, multiplied together</figcaption></figure>
+      <figure><a class="zoomable" href="images/code-fk-2.png"><div class="frame code auto"><img src="images/code-fk-2.png" alt="Arduino code: degree and radian helpers, two-link forward kinematics, matrix printing" loading="lazy"></div></a><figcaption><b>Fig. 11</b> Helpers and two-link check</figcaption></figure>
+      <figure><a class="zoomable" href="images/code-fk-3.png"><div class="frame code auto"><img src="images/code-fk-3.png" alt="Arduino code: building a 3x3 homogeneous transform and multiplying matrices" loading="lazy"></div></a><figcaption><b>Fig. 12</b> Transform and matrix multiply</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="p-sec" id="electrical">
+  <div class="wrap">
+    <div class="sheet"><h2>Electrical</h2></div>
+    <div class="diagram">
+      <svg viewBox="0 0 960 430" role="img" aria-label="Wiring block diagram">
+        <defs>
+          <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--ink-soft)"/></marker>
+          <marker id="arp" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" style="fill:var(--accent)"/></marker>
+        </defs>
+        <style>
+          .bx{fill:var(--bg);stroke:var(--ink-soft);stroke-width:1.5}
+          .bx.p{fill:var(--accent-soft);stroke:var(--accent)}
+          .t{fill:var(--ink);font:600 14px var(--font-body)}
+          .s{fill:var(--ink-soft);font:12px var(--font-mono)}
+          .w{stroke:var(--ink-soft);stroke-width:1.6;fill:none}
+          .wp{stroke:var(--accent);stroke-width:2.6;fill:none}
+          .lb{fill:var(--ink-faint);font:11px var(--font-mono);letter-spacing:.04em}
+          .lbp{fill:var(--accent-strong);font:500 11px var(--font-mono);letter-spacing:.04em}
+        </style>
+        <rect class="bx p" x="30" y="40" width="200" height="74" rx="4"/>
+        <text class="t" x="48" y="70">Adjustable supply</text><text class="s" x="48" y="94">set to ≈ 36 V</text>
+        <rect class="bx" x="380" y="40" width="210" height="74" rx="4"/>
+        <text class="t" x="398" y="70">Stepper drivers</text><text class="s" x="398" y="94">DM542</text>
+        <rect class="bx" x="730" y="24" width="200" height="106" rx="4"/>
+        <text class="t" x="748" y="52">Steppers</text>
+        <text class="s" x="748" y="74">Shoulder · NEMA 34</text><text class="s" x="748" y="93">Elbow, base · 8718S</text><text class="s" x="748" y="112">Wrist · 3 × NEMA 17</text>
+        <rect class="bx" x="380" y="230" width="210" height="84" rx="4" style="stroke:var(--ink);stroke-width:2"/>
+        <text class="t" x="398" y="262">ESP32</text><text class="s" x="398" y="284">Arduino C++</text>
+        <rect class="bx" x="30" y="236" width="200" height="72" rx="4"/>
+        <text class="t" x="48" y="266">PC control app</text><text class="s" x="48" y="288">target moves</text>
+        <rect class="bx" x="730" y="196" width="200" height="72" rx="4"/>
+        <text class="t" x="748" y="226">Joint encoders</text><text class="s" x="748" y="248">AS5600</text>
+        <rect class="bx" x="730" y="300" width="200" height="72" rx="4"/>
+        <text class="t" x="748" y="330">Gripper servos</text><text class="s" x="748" y="352">2 × standard</text>
+        <rect class="bx p" x="30" y="350" width="200" height="66" rx="4"/>
+        <text class="t" x="48" y="378">5 V supply</text><text class="s" x="48" y="400">logic + servos</text>
+        <path class="wp" d="M230 77 H372" marker-end="url(#arp)"/><text class="lbp" x="262" y="68">36 V</text>
+        <path class="wp" d="M590 77 H722" marker-end="url(#arp)"/><text class="lbp" x="612" y="68">COILS</text>
+        <path class="w" d="M485 230 V122" marker-end="url(#ar)"/><text class="lb" x="494" y="180">STEP / DIR</text>
+        <path class="w" d="M230 272 H372" marker-end="url(#ar)"/><text class="lb" x="252" y="263">COMMANDS</text>
+        <path class="w" d="M730 232 H600" marker-end="url(#ar)"/><text class="lb" x="618" y="223">ANGLES</text>
+        <path class="w" d="M590 296 C650 296 660 336 722 336" marker-end="url(#ar)"/><text class="lb" x="626" y="336">PWM</text>
+        <path class="wp" d="M230 394 H470 V322" marker-end="url(#arp)" opacity=".75"/>
+        <path class="wp" d="M470 394 H830 V380" marker-end="url(#arp)" opacity=".75"/>
+        <text class="lbp" x="252" y="386">5 V</text>
+      </svg>
+    </div>
+    <p class="intro" style="margin-top:18px">I run the drivers at about 36 V so the steppers keep their torque at speed. A separate 5 V supply powers the ESP32 and servos. AS5600 magnetic encoders read each joint's real angle, so the code doesn't only rely on step counts.</p>
+  </div>
+</section>
+<section class="p-sec" id="build">
+  <div class="wrap">
+    <div class="sheet"><h2>Build</h2></div>
+    <p class="intro">First V2 build, before the base broke. I'm reprinting everything for the redesign now.</p>
+    <div class="gallery g-3">
+      <figure><a class="zoomable" href="images/mk2-build-01.jpg"><div class="frame tall"><img src="images/mk2-build-01.jpg" alt="First V2 build showing the shoulder pulley side" loading="lazy"></div></a><figcaption><b>Fig. 13</b> Pulley side</figcaption></figure>
+      <figure><a class="zoomable" href="images/mk2-build-02.jpg"><div class="frame tall"><img src="images/mk2-build-02.jpg" alt="First V2 build on the workbench during assembly" loading="lazy"></div></a><figcaption><b>Fig. 14</b> Assembly</figcaption></figure>
+      <figure><a class="zoomable" href="images/mk2-build-03.jpg"><div class="frame tall"><img src="images/mk2-build-03.jpg" alt="First V2 build next to the laptop running its custom control app" loading="lazy"></div></a><figcaption><b>Fig. 15</b> Driven from my PC app</figcaption></figure>
+    </div>
+    <p class="intro" style="margin-top:22px"><b>Next:</b> run inverse kinematics on the ESP32 with encoder feedback, then try simulation and machine learning so the arm can learn tasks on its own.</p>
+  </div>
+</section>
+<div class="wrap"><div class="next-proj"><a href="index.html#projects">← Back<b>All projects</b></a><a href="robotic-arm-v1.html" style="text-align:right">Next →<b>Robotic Arm V1</b></a></div></div>
+<footer>
+  <div class="wrap footer-row">
+    <span>Pearson Dukes · Mechanical Engineering</span>
+    <span>Rev. 2026.12 — Seattle, WA / San Luis Obispo, CA</span>
+  </div>
+</footer>
+<script src="js/site.js"></script>
+</body>
+</html>
